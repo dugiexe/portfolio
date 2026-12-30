@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dugi — Branding, Web & AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --text: #f5f7ff;
+      --muted: rgba(235, 240, 255, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-highlight: rgba(255, 255, 255, 0.36);
+      --radius: 26px;
+      --blur: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.55;
+      background: #071228;
+    }
+
+    /* Locked Dreamcore Y2K background image */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      pointer-events: none;
+    }
+
+    .bg-tint {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 10, 26, 0.18) 0%,
+        rgba(4, 10, 24, 0.44) 100%
+      );
+      pointer-events: none;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 88px;
+    }
+
+    /* True Transparent Liquid Glass */
+    .glass {
+      position: relative;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(255, 255, 255, 0.04) 55%,
+        rgba(255, 255, 255, 0.08) 100%
+      );
+      backdrop-filter: blur(var(--blur)) saturate(165%);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      box-shadow:
+        0 18px 42px -12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 0 0 var(--glass-highlight),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease;
+    }
+
+    .glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 0%),
+        rgba(255, 255, 255, 0.16),
+        transparent 55%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .glass:hover::before { opacity: 1; }
+
+    /* Floating Pill Navbar */
+    .nav-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 26px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      max-width: 680px;
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+
+    .brand {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.03em;
+      color: #fff;
+      text-decoration: none;
+      padding-left: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar { display: none; }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.86);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    /* Sections */
+    section { scroll-margin-top: 84px; margin-bottom: 42px; }
+
+    .section-head { margin: 0 4px 16px; }
+
+    .section-head h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.45rem, 4.5vw, 1.85rem);
+      letter-spacing: -0.025em;
+    }
+
+    .section-head p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 24px 36px;
+      text-align: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 18px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.15rem, 8.5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      max-width: 520px;
+      margin: 0 auto 26px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+
+    .btn:active { transform: scale(0.96); }
+
+    .btn-primary {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(224, 232, 255, 0.88));
+      color: #091326;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25), inset 0 1px 0 #fff;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.11);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    /* Quick Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      padding: 14px 10px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .stat strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      line-height: 1.1;
+    }
+
+    .stat span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Intro / About */
+    .intro-card {
+      padding: 28px 24px;
+      display: grid;
+      gap: 18px;
+    }
+
+    @media (min-width: 720px) {
+      .intro-card { grid-template-columns: 1.3fr 1fr; align-items: center; }
+    }
+
+    .intro-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    .intro-card p:last-child { margin-bottom: 0; }
+
+    .intro-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      font-size: 0.84rem;
+    }
+
+    .meta-row span:first-child { color: var(--muted); }
+    .meta-row span:last-child { font-weight: 600; }
+
+    /* Big Project Showcase Cards */
+    .project-card {
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .project-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.35rem, 4.5vw, 1.65rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+
+    /* Multi-image Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .shot {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(6, 12, 26, 0.45);
+      aspect-ratio: 16 / 9;
+      cursor: pointer;
+    }
+
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .shot:hover img { transform: scale(1.04); }
+
+    .shot-cap {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      background: rgba(5, 10, 22, 0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .chip {
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    /* Services & Process Grids */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .info-card { padding: 22px; }
+
+    .info-card h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .step-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    /* Stack Box */
+    .stack-box {
+      padding: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* FAQ */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+
+    details.glass {
+      padding: 16px 20px;
+      cursor: pointer;
+    }
+
+    details summary {
+      font-weight: 600;
+      font-size: 0.94rem;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details summary::-webkit-details-marker { display: none; }
+
+    details p {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+    .contact-card {
+      padding: 34px 24px;
+      text-align: center;
+    }
+
+    .contact-card h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.5rem, 5vw, 2.1rem);
+      margin-bottom: 8px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 480px;
+      margin: 0 auto 22px;
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      max-width: 560px;
+      margin: 0 auto 18px;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .link-row:hover {
+      background: rgba(255, 255, 255, 0.16);
+      transform: translateY(-2px);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 8, 18, 0.82);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .lightbox.open { opacity: 1; pointer-events: auto; }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+
+    .lb-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.58);
+    }
+  </style>
+</head>
+<body>
+  <!-- Locked Dreamcore Y2K background -->
+  <img src="bg.jpg" alt="" class="bg-layer" />
+  <div class="bg-tint"></div>
+  <div class="grain"></div>
+
+  <div class="container">
+    <!-- Floating Navbar -->
+    <div class="nav-wrap">
+      <nav class="glass">
+        <a href="#" class="brand">dugi.</a>
+        <div class="nav-links">
+          <a href="#intro">Intro</a>
+          <a href="#work">Work</a>
+          <a href="#services">Services</a>
+          <a href="#process">Process</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- Hero -->
+    <section class="glass hero">
+      <div class="pill"><span class="dot"></span> Open for new builds</div>
+      <h1>Dugi — Built on mobile.</h1>
+      <p>
+        Branding, web apps, indie browser games, and AI promo creatives designed and shipped directly from a smartphone.
+      </p>
+      <div class="btn-row">
+        <a href="#work" class="btn btn-primary">View Projects</a>
+        <a href="#contact" class="btn btn-glass">Connect</a>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat"><strong>2</strong><span>GitHub Repos</span></div>
+        <div class="stat"><strong>2</strong><span>YT Channels</span></div>
+        <div class="stat"><strong>Mobile</strong><span>Only Setup</span></div>
+      </div>
+    </section>
+
+    <!-- Introduction -->
+    <section id="intro">
+      <div class="section-head">
+        <h2>Introduction</h2>
+        <p>Who I am and how I work.</p>
+      </div>
+      <div class="glass intro-card">
+        <div>
+          <p>
+            I'm <strong>Dugi</strong> (<strong>dugiexe</strong> on GitHub, <strong>@made_by_dugi</strong> on Instagram). I build dark-fantasy browser games, clean web UIs, and brand visuals entirely on my phone—no laptop required.
+          </p>
+          <p>
+            I care about making things feel sharp, atmospheric, and memorable instead of throwing together generic templates. Whether it's a playable single-file HTML game or a streetwear drop poster, everything starts with strong direction.
+          </p>
+        </div>
+        <div class="intro-meta">
+          <div class="meta-row"><span>Role</span><span>Dev & Designer</span></div>
+          <div class="meta-row"><span>Focus</span><span>Branding, Web & AI</span></div>
+          <div class="meta-row"><span>Workflow</span><span>Acode / OpenCode</span></div>
+          <div class="meta-row"><span>Hosting</span><span>GitHub Pages</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Work -->
+    <section id="work">
+      <div class="section-head">
+        <h2>Selected Work</h2>
+        <p>Tap any screenshot to view it full-size.</p>
+      </div>
+
+      <!-- 1. Ashen Crypt (with ordered screenshots) -->
+      <article class="glass project-card">
+        <div class="project-header">
+          <span class="badge">Indie Game · In Development</span>
+          <span style="font-size:0.8rem;color:var(--muted);">HTML5 Canvas</span>
+        </div>
+        <h3>Ashen Crypt</h3>
+        <p class="project-desc">
+          A three-act dark-fantasy 2D action game built in a single HTML file. Switch between sword and bow combat, manage cooldown abilities (Cleave, Dash, Heal), survive multi-wave crypt halls, and take down bosses like the Crypt Brute.
+        </p>
+
+        <div class="gallery">
+          <div class="shot" onclick="openLightbox('ashen-1.jpg')">
+            <img src="ashen-1.jpg" alt="Ashen Crypt Title Screen" />
+            <span class="shot-cap">01 · Title Screen</span>
+          </div>
+          <div class="shot" onclick="openLightbox('ashen-2.jpg')">
+            <img src="ashen-2.jpg" alt="Ashen Crypt Wave 1 Combat" />
+            <span class="shot-cap">02 · Wave 1/3 Hall</span>
+          </div>
+          <div class="shot" onclick="openLightbox('ashen-3.jpg')">
+            <img src="ashen-3.jpg" alt="Ashen Crypt Mini-Boss Crypt Brute" />
+            <span class="shot-cap">03 · Crypt Brute</span>
+          </div>
+        </div>
+
+        <div class="chips">
+          <span class="chip">Single-file HTML</span>
+          <span class="chip">Mobile Controls</span>
+          <span class="chip">Boss Fights</span>
+          <span class="chip">Pixel Art</span>
+        </div>
+        <a href="https://github.com/dugiexe/Ashen-crypt" target="_blank" class="btn btn-primary">View Repo on GitHub →</a>
+      </article>
+
+      <!-- 2. Neon Flappy Bird -->
+      <article class="glass project-card">
+        <div class="project-header">
+          <span class="badge">Live Browser Game</span>
+          <span style="font-size:0.8rem;color:var(--muted);">GitHub</span>
+        </div>
+        <h3>Neon Flappy Bird</h3>
+        <p class="project-desc">
+          Tap to flap, dodge glowing pillars, and try to beat my high score of 22. Built with neon visuals and sound effects—zero downloads, plays straight in your browser.
+        </p>
+        <div class="chips">
+          <span class="chip">HTML / JS</span>
+          <span class="chip">Sound Effects</span>
+          <span class="chip">Mobile Friendly</span>
+        </div>
+        <a href="https://github.com/dugiexe/Neon-Flappy-Bird" target="_blank" class="btn btn-glass">View Repo on GitHub →</a>
+      </article>
+
+      <!-- 3. made_by_dugi -->
+      <article class="glass project-card">
+        <div class="project-header">
+          <span class="badge">Branding & AI</span>
+          <span style="font-size:0.8rem;color:var(--muted);">Instagram</span>
+        </div>
+        <h3>made_by_dugi</h3>
+        <p class="project-desc">
+          My branding, content, and digital design page showcasing streetwear drop posters, clean product visuals, and AI promotional creatives built to help brands stand out online.
+        </p>
+        <div class="chips">
+          <span class="chip">Drop Posters</span>
+          <span class="chip">Product Visuals</span>
+          <span class="chip">AI Creatives</span>
+        </div>
+        <a href="https://instagram.com/made_by_dugi" target="_blank" class="btn btn-glass">Open @made_by_dugi →</a>
+      </article>
+
+      <!-- 4. YouTube Channels -->
+      <article class="glass project-card">
+        <div class="project-header">
+          <span class="badge">Content Channels</span>
+          <span style="font-size:0.8rem;color:var(--muted);">YouTube</span>
+        </div>
+        <h3>TinyToonia & In This Blox</h3>
+        <p class="project-desc">
+          Two separate YouTube channels managed from mobile: TinyToonia for kids' rhymes and In This Blox for Roblox-focused uploads.
+        </p>
+        <div class="chips">
+          <span class="chip">TinyToonia</span>
+          <span class="chip">In This Blox</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="section-head">
+        <h2>Services</h2>
+        <p>What you can hire me to build.</p>
+      </div>
+      <div class="grid-2">
+        <div class="glass info-card">
+          <h3>Branding & Drop Posters</h3>
+          <p>Clean streetwear graphics, social drop posters, and cohesive visual identity for pages and shops.</p>
+        </div>
+        <div class="glass info-card">
+          <h3>Websites & Portfolios</h3>
+          <p>Fast, responsive HTML/CSS/JS sites hosted on GitHub Pages with custom liquid glass or dark themes.</p>
+        </div>
+        <div class="glass info-card">
+          <h3>AI Promo Creatives</h3>
+          <p>Product concepts and scroll-stopping promotional visuals built with modern AI workflows.</p>
+        </div>
+        <div class="glass info-card">
+          <h3>Indie Browser Games</h3>
+          <p>Lightweight, mobile-ready 2D HTML5 games with touch controls, sound effects, and zero downloads.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+      <div class="section-head">
+        <h2>How I Work</h2>
+        <p>From idea to live link in four steps.</p>
+      </div>
+      <div class="grid-2">
+        <div class="glass info-card">
+          <span class="step-num">01</span>
+          <h3>Brief & Vibe</h3>
+          <p>You send the goal, style references, and links on Instagram or GitHub.</p>
+        </div>
+        <div class="glass info-card">
+          <span class="step-num">02</span>
+          <h3>Build on Mobile</h3>
+          <p>I design and code the layout or game directly in Acode and OpenCode.</p>
+        </div>
+        <div class="glass info-card">
+          <span class="step-num">03</span>
+          <h3>Review & Polish</h3>
+          <p>We tweak spacing, colors, copy, and mobile responsiveness until it feels right.</p>
+        </div>
+        <div class="glass info-card">
+          <span class="step-num">04</span>
+          <h3>Launch</h3>
+          <p>Live deployment on GitHub Pages or final high-res creative files delivered.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack">
+      <div class="section-head">
+        <h2>Tools & Stack</h2>
+        <p>Everything in my mobile workflow.</p>
+      </div>
+      <div class="glass stack-box">
+        <span class="chip">HTML5</span>
+        <span class="chip">CSS3</span>
+        <span class="chip">JavaScript</span>
+        <span class="chip">Canvas API</span>
+        <span class="chip">GitHub Pages</span>
+        <span class="chip">Acode / OpenCode</span>
+        <span class="chip">Runway ML</span>
+        <span class="chip">Suno</span>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="section-head">
+        <h2>FAQ</h2>
+        <p>Quick answers before you reach out.</p>
+      </div>
+      <div class="faq-list">
+        <details class="glass">
+          <summary>Do you really build everything on a phone? <span>+</span></summary>
+          <p>Yes—all my HTML/CSS/JS sites, browser games like Ashen Crypt, and design work are coded and shipped straight from Android.</p>
+        </details>
+        <details class="glass">
+          <summary>How do I start a project with you? <span>+</span></summary>
+          <p>Send a DM to @made_by_dugi on Instagram with what you need (website, branding poster, or AI creative) and any references you like.</p>
+        </details>
+        <details class="glass">
+          <summary>Can I try Ashen Crypt or Neon Flappy Bird? <span>+</span></summary>
+          <p>Both repositories are public on my GitHub (dugiexe). You can inspect the code or play them straight in your browser.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="glass contact-card">
+        <h2>Let's build something clean.</h2>
+        <p>Open for branding, custom websites, and AI creative collaborations.</p>
+        <div class="link-grid">
+          <a href="https://github.com/dugiexe" target="_blank" class="link-row">
+            <span>GitHub · dugiexe</span><span>↗</span>
+          </a>
+          <a href="https://instagram.com/made_by_dugi" target="_blank" class="link-row">
+            <span>Instagram · @made_by_dugi</span><span>↗</span>
+          </a>
+        </div>
+        <button class="btn btn-glass" type="button" onclick="copyHandle(this)">Copy @made_by_dugi</button>
+      </div>
+    </section>
+
+    <footer>© 2026 Dugi · Built on mobile</footer>
+  </div>
+
+  <!-- Full-size Image Lightbox -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="lb-close" aria-label="Close">&times;</button>
+    <img id="lbImg" src="" alt="Project screenshot" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    function copyHandle(btn) {
+      navigator.clipboard?.writeText('@made_by_dugi');
+      const old = btn.textContent;
+      btn.textContent = 'Copied @made_by_dugi ✓';
+      setTimeout(() => btn.textContent = old, 1800);
+    }
+
+    // Specular light follows pointer/touch on glass cards
+    document.querySelectorAll('.glass').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        el.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      });
+    });
+  </script>
+</body>
+</html>
